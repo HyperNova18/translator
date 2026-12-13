@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Translator — Type or talk in any language</title>
+  <meta name="description" content="A simple, free translator for everyone. Type or speak — it finds your language by itself and translates it.">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🌍</span>
+      <div>
+        <h1>Translator</h1>
+        <p class="tagline">Type or talk in any language. We'll figure out the rest!</p>
+      </div>
+    </div>
+    <div class="tools" role="group" aria-label="Display settings">
+      <button class="tool" id="smaller" type="button" title="Smaller text" aria-label="Make text smaller">A−</button>
+      <button class="tool" id="bigger" type="button" title="Bigger text" aria-label="Make text bigger">A+</button>
+      <button class="tool" id="theme" type="button" title="Light / dark" aria-label="Switch light or dark colors">🌙</button>
+    </div>
+  </header>
+
+  <div id="offline" class="banner" hidden>📡 You're offline. Connect to the internet to translate.</div>
+
+  <main class="panels">
+    <!-- FROM -->
+    <section class="card" aria-labelledby="fromLabel">
+      <div class="card-head">
+        <label id="fromLabel" for="fromLang" class="head-label">From</label>
+        <select id="fromLang" class="lang-select"></select>
+      </div>
+      <div id="detected" class="detected" hidden></div>
+      <textarea id="input" placeholder="Type something here… ✏️" maxlength="5000" aria-label="Text to translate" autofocus></textarea>
+      <div class="card-foot">
+        <button id="mic" class="big-btn mic" type="button" aria-label="Talk: speak and I will write it">
+          <span aria-hidden="true">🎤</span><span class="btn-text">Talk</span>
+        </button>
+        <button id="clear" class="icon-btn" type="button" aria-label="Clear text" title="Clear" hidden>✖</button>
+        <span id="count" class="count">0 / 5000</span>
+      </div>
+      <div id="micStatus" class="hint" aria-live="polite"></div>
+    </section>
+
+    <button id="swap" class="swap" type="button" aria-label="Swap languages" title="Swap languages">⇄</button>
+
+    <!-- TO -->
+    <section class="card result" aria-labelledby="toLabel">
+      <div class="card-head">
+        <label id="toLabel" for="toLang" class="head-label">To</label>
+        <select id="toLang" class="lang-select"></select>
+      </div>
+      <div id="quick" class="quick" role="group" aria-label="Quick language picks"></div>
+      <div id="output" class="output" aria-live="polite" aria-label="Translation"><span class="placeholder">Your translation shows up here ✨</span></div>
+      <div class="card-foot">
+        <button id="speak" class="big-btn speak" type="button" aria-label="Listen to translation" disabled>
+          <span aria-hidden="true">🔊</span><span class="btn-text">Listen</span>
+        </button>
+        <button id="copy" class="big-btn copy" type="button" aria-label="Copy translation" disabled>
+          <span aria-hidden="true">📋</span><span class="btn-text">Copy</span>
+        </button>
+      </div>
+      <div id="status" class="hint" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div class="go-row">
+    <button id="go" class="go" type="button">Translate ➜</button>
+  </div>
+
+  <section class="history" aria-labelledby="histTitle">
+    <div class="history-head">
+      <h2 id="histTitle">🕘 Recent</h2>
+      <button id="clearHistory" class="link-btn" type="button" hidden>Clear</button>
+    </div>
+    <ul id="historyList" class="history-list"></ul>
+    <p id="historyEmpty" class="muted">Your recent translations will appear here.</p>
+  </section>
+
+  <footer class="foot">
+    <p>Tip: tap 🎤 and just talk. Pick “From” if it hears the wrong language.</p>
+    <p class="muted">Translations are made by free online services and may not be perfect.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="languages.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
